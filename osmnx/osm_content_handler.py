@@ -10,10 +10,6 @@ class OSMContentHandler(xml.sax.handler.ContentHandler):
     and http://overpass-api.de/output_formats.html#json
     """
 
-    def __init__(self):
-        self._element = None
-        self.object = {'elements': []}
-
     def startElement(self, name, attrs):
         if name == 'osm':
             self.object.update({k: attrs[k] for k in attrs.keys()
