@@ -397,18 +397,15 @@ def get_path(element):
     -------
     dict
     """
-
     path = {}
     path['osmid'] = element['id']
-
-    # remove any consecutive duplicate elements in the list of nodes
-    grouped_list = groupby(element['nodes'])
-    path['nodes'] = [group[0] for group in grouped_list]
-
+    path['nodes'] = [node['ref'] for node in element['nd']]
+    
     if 'tags' in element:
-        for useful_tag in settings.useful_tags_path:
+        for useful_tag in settings.useful_tags_way:
             if useful_tag in element['tags']:
                 path[useful_tag] = element['tags'][useful_tag]
+    
     return path
 
 
